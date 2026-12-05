@@ -35,8 +35,9 @@ a{color:inherit}
 .btn--pequeno{min-height:44px;padding:.5rem 1.1rem .4rem;font:400 1.05rem var(--titulo);letter-spacing:.08em;border-radius:0}
 .btn__seta{font-size:1.2rem;line-height:1}
 
-/* ---------- topo (fixo, escuro) ---------- */
-.topo{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--preto);border-bottom:1px solid rgba(245,245,245,.08);padding:.4rem 1rem}
+/* ---------- topo (fixo): transparente em cima da hero; ganha fundo escuro ao rolar ---------- */
+.topo{position:fixed;top:0;left:0;right:0;z-index:20;background:transparent;border-bottom:1px solid transparent;padding:.4rem 1rem}
+.topo--rolou{background:rgba(7,7,7,.95);border-bottom-color:rgba(245,245,245,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .topo__barra{max-width:1200px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--branco)}
 .topo__logo{display:block;text-decoration:none}
 /* logo do cliente num círculo branco (o arquivo tem fundo branco) */
@@ -290,7 +291,7 @@ body.com-barra{padding-bottom:5.5rem}
 /* ---------- link de pular para o conteúdo, topo ao rolar, rodapé ---------- */
 .pular{position:absolute;left:.5rem;top:-4rem;z-index:50;background:var(--amarelo);color:var(--preto);padding:.7rem 1rem;font-weight:800;text-decoration:none}
 .pular:focus{top:.5rem}
-.topo{transition:box-shadow .25s}
+.topo{transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease}
 .topo--menu{--topo-bg:1!important;background:var(--preto)}
 .rodape__topo{display:inline-flex;align-items:center;min-height:44px;font:400 1rem var(--titulo)!important;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 @media (min-width:760px){

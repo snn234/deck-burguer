@@ -437,7 +437,7 @@ window.iconeDoProduto = function (p) {
       img.hidden = true; img.removeAttribute('src');
       icone.hidden = false; icone.innerHTML = window.iconeDoProduto(p);
     }
-    document.getElementById('fp-cat').textContent = cat ? cat.titulo + ' · ' + cat.sub : '';
+    document.getElementById('fp-cat').textContent = cat ? cat.titulo : '';
     document.getElementById('fp-nome').textContent = p.nome;
     document.getElementById('fp-preco').textContent = p.preco ? 'R$ ' + p.preco.toFixed(2).replace('.', ',') : 'A definir';
     document.getElementById('fp-desc').textContent = p.descricao;

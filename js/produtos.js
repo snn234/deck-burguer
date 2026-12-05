@@ -6,10 +6,10 @@
 //   foto: 'assets/produtos/nome.webp'   (e, se for recorte sem fundo, ajuste: 'recorte')
 // Ícones: burger, batata, aneis, petisco, bebida, lata, agua, shake (padrão vem da categoria).
 window.CATEGORIAS = [
-  { id: 'entradas', titulo: 'Entradas', sub: 'Pra abrir o apetite e dividir com a galera', icone: 'batata' },
-  { id: 'burguers', titulo: 'Burguers', sub: 'Artesanais, no pão brioche', icone: 'burger' },
-  { id: 'bebidas', titulo: 'Bebidas', sub: 'Tudo bem gelado', icone: 'bebida' },
-  { id: 'shakes', titulo: 'Milk shakes', sub: 'Cremosos, pra fechar com chave de ouro', icone: 'shake' }
+  { id: 'entradas', titulo: 'Entradas', icone: 'batata' },
+  { id: 'burguers', titulo: 'Burguers', icone: 'burger' },
+  { id: 'bebidas', titulo: 'Bebidas', icone: 'bebida' },
+  { id: 'shakes', titulo: 'Milk shakes', icone: 'shake' }
 ];
 
 window.PRODUTOS = [

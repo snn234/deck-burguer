@@ -80,7 +80,7 @@ a{color:inherit}
 
 @media (max-width:759px){
   /* celular: igual ao computador, topo transparente por cima da hero; escurece só ao rolar */
-  .topo,.topo--rolou{padding:.5rem .8rem;padding-top:max(.5rem,env(safe-area-inset-top))}
+  .topo,.topo--rolou{padding:.9rem .9rem .6rem;padding-top:calc(.9rem + env(safe-area-inset-top))}
   .topo__logo .logo,.topo--rolou .topo__logo .logo{--s:48px}
   .topo__menu{width:44px;height:44px}
   .topo__btn--texto{display:none}
@@ -106,7 +106,7 @@ a{color:inherit}
   position:relative;padding:0 0 1.4rem;text-align:center}
 .hero__arte{container-type:inline-size;position:relative;width:100%;aspect-ratio:100/125}
 /* celular: a arte desce o tamanho do menu, pro logo e o botão não ficarem em cima do DECK (o fundo preto continua cobrindo o topo) */
-@media (max-width:759px){.hero{padding-top:2.4rem}}
+@media (max-width:759px){.hero{padding-top:3.4rem}}
 /* telas altas a partir de 760px (tablet em pé, monitor vertical): sobra altura, então a arte desce o tamanho do menu */
 @media (min-width:760px) and (max-aspect-ratio:3/2){.hero{padding-top:6.4rem}}
 .hero__palco{position:relative}
@@ -189,7 +189,6 @@ a{color:inherit}
 .grupo{margin-top:2.6rem;scroll-margin-top:9.5rem}
 .grupo__cab{display:flex;flex-direction:column;gap:.1rem;margin-bottom:2.6rem}
 .grupo__titulo{font:800 2.3rem/1.05 var(--secao);letter-spacing:-.025em}
-.grupo__sub{color:#5a4a2a;font:600 1.45rem/1.15 var(--mao);rotate:-1.2deg;transform-origin:left;margin-top:.15rem}
 .grade{display:grid;gap:3.4rem 2rem;grid-template-columns:1fr}
 
 /* ---------- card do produto (formato da referência) ----------

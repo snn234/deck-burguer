@@ -181,7 +181,7 @@ window.iconeDoProduto = function (p) {
       var sec = el('div', 'grupo');
       sec.id = c.id;
       var h = el('div', 'grupo__cab');
-      h.append(el('h3', 'grupo__titulo', c.titulo), el('p', 'grupo__sub', c.sub));
+      h.append(el('h3', 'grupo__titulo', c.titulo));
       if (c.aviso) h.append(el('p', 'grupo__aviso', c.aviso));
       var grade = el('div', 'grade');
       PRODUTOS.filter(function (p) { return p.categoria === c.id; })

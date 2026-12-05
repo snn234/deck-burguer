@@ -68,9 +68,10 @@ a{color:inherit}
 .topo__links a:hover,.topo__links a[aria-current="true"]{color:var(--amarelo);background:rgba(239,162,13,.08)}
 
 @media (max-width:759px){
-  .topo{padding:.6rem .8rem}
-  .topo__logo .logo{--s:56px}
-  .topo--rolou .topo__logo .logo{--s:44px}
+  /* celular: barra escura fixa desde o início (igual ao topo do computador ao rolar), logo e botões inteiros e centralizados */
+  .topo,.topo--rolou{padding:.5rem .8rem;padding-top:max(.5rem,env(safe-area-inset-top));background:rgba(7,7,7,.95);border-bottom-color:rgba(245,245,245,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .topo__logo .logo,.topo--rolou .topo__logo .logo{--s:48px}
+  .topo__menu{width:44px;height:44px}
   .topo__btn--texto{display:none}
   .topo__btn--carrinho{padding:.5rem .75rem}
   .topo__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

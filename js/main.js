@@ -4,16 +4,22 @@ window.ICONES_PRODUTO = (function () {
   var burger = '<path d="M10 29c0-10 9.8-17 22-17s22 7 22 17z"/><path d="M25 19.5h.01M32 17.5h.01M39 19.5h.01"/><path d="M8 35.5c3.2 0 3.2 3 6.4 3s3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3"/><rect x="9" y="42" width="46" height="6.5" rx="3.25"/><path d="M11 53h42c0 3.3-2.7 5-6 5H17c-3.3 0-6-1.7-6-5z"/>';
   var batata = '<path d="M18 28l3.6 28h20.8L46 28"/><path d="M18 28c4.6 3.6 9.3 5.4 14 5.4s9.4-1.8 14-5.4"/><path d="M23 27.5L21 11M28.5 30V7M34.5 30V9M40.5 27.5L43 12"/>';
   var bebida = '<path d="M18 20h28l-3.4 36.2a3 3 0 0 1-3 2.8H24.4a3 3 0 0 1-3-2.8z"/><path d="M16 20h32"/><path d="M35 20l4-14h7"/><path d="M20 32h24"/>';
-  return {
-    burger: a + burger + '</svg>',
-    batata: a + batata + '</svg>',
-    bebida: a + bebida + '</svg>',
-    combo: '<svg viewBox="0 0 104 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g>' + burger + '</g><g transform="translate(44 2) scale(.94)">' + batata + '</g></svg>'
-  };
+  var aneis = '<ellipse cx="22" cy="36" rx="14" ry="9"/><ellipse cx="22" cy="36" rx="6" ry="3.5"/><ellipse cx="42" cy="26" rx="14" ry="9"/><ellipse cx="42" cy="26" rx="6" ry="3.5"/><path d="M10 50c8 4 36 4 44 0"/>';
+  var petisco = '<rect x="10" y="30" width="14" height="14" rx="3"/><rect x="28" y="24" width="14" height="14" rx="3"/><rect x="40" y="38" width="14" height="14" rx="3"/><path d="M8 56h48"/><path d="M47 12c4 2 5 6 3 9"/>';
+  var lata = '<path d="M21 12h22l2 6v34l-2 6H21l-2-6V18z"/><path d="M19 18h26M19 52h26"/><path d="M28 9h8"/><path d="M26 30h12M26 38h12"/>';
+  var agua = '<path d="M27 6h10v6l4 6v38a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3V18l4-6z"/><path d="M23 28h18M23 46h18"/>';
+  var cerveja = '<path d="M14 18h28v38a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/><path d="M42 26h5a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-5"/><path d="M14 18c0-5 4-8 8-8 2-3 9-3 11 0 4 0 9 3 9 8"/><path d="M22 28v22M30 28v22"/>';
+  var drink = '<path d="M12 12h40L32 36z"/><path d="M32 36v18M22 56h20"/><path d="M38 12l8-8"/><circle cx="44" cy="18" r="4"/>';
+  var shake = '<path d="M19 24h26l-3.5 32a3 3 0 0 1-3 2.6h-13a3 3 0 0 1-3-2.6z"/><path d="M17 24h30"/><path d="M20 24c0-6 5-10 12-10s12 4 12 10"/><path d="M30 14c0-3 2-5 5-5"/><path d="M36 14l5-10"/><path d="M22 36h20"/>';
+  var I = {};
+  [['burger', burger], ['batata', batata], ['bebida', bebida], ['aneis', aneis], ['petisco', petisco], ['lata', lata], ['agua', agua], ['cerveja', cerveja], ['drink', drink], ['shake', shake]]
+    .forEach(function (x) { I[x[0]] = a + x[1] + '</svg>'; });
+  return I;
 })();
 window.iconeDoProduto = function (p) {
   var I = window.ICONES_PRODUTO;
-  return I[p.icone] || (p.categoria === 'combos' ? I.combo : I.burger);
+  var cat = (window.CATEGORIAS || []).filter(function (c) { return c.id === p.categoria; })[0];
+  return I[p.icone] || (cat && I[cat.icone]) || I.burger;
 };
 
 (function () {
@@ -41,6 +47,7 @@ window.iconeDoProduto = function (p) {
   var CATEGORIAS = window.CATEGORIAS || [];
   var sacola = {}; // id -> quantidade
 
+  var totalTexto = function (t) { return t.semPreco ? 'A confirmar' : fmt(t.valor); };
   var fmt = function (v) {
     return 'R$ ' + v.toFixed(2).replace('.', ',');
   };
@@ -65,14 +72,15 @@ window.iconeDoProduto = function (p) {
   var form = document.getElementById('sacola-form');
 
   function totais() {
-    var itens = 0, valor = 0;
+    var itens = 0, valor = 0, semPreco = false;
     Object.keys(sacola).forEach(function (id) {
       var p = porId(id);
       if (!p) return;
       itens += sacola[id];
-      valor += sacola[id] * p.preco;
+      valor += sacola[id] * (p.preco || 0);
+      if (!p.preco) semPreco = true;
     });
-    return { itens: itens, valor: valor };
+    return { itens: itens, valor: valor, semPreco: semPreco };
   }
 
   function mudar(id, delta, semFoco) {
@@ -162,11 +170,18 @@ window.iconeDoProduto = function (p) {
 
   function montar() {
     if (!raiz) return;
+    var abas = document.getElementById('abas-cardapio');
+    if (abas) CATEGORIAS.forEach(function (c) {
+      var a = el('a', null, c.titulo);
+      a.href = '#' + c.id;
+      abas.append(a);
+    });
     CATEGORIAS.forEach(function (c) {
       var sec = el('div', 'grupo');
       sec.id = c.id;
       var h = el('div', 'grupo__cab');
       h.append(el('h3', 'grupo__titulo', c.titulo), el('p', 'grupo__sub', c.sub));
+      if (c.aviso) h.append(el('p', 'grupo__aviso', c.aviso));
       var grade = el('div', 'grade');
       PRODUTOS.filter(function (p) { return p.categoria === c.id; })
         .forEach(function (p) { grade.append(cartao(p)); });
@@ -185,7 +200,7 @@ window.iconeDoProduto = function (p) {
       li.append(info, stepper(id, p.nome));
       listaSacola.append(li);
     });
-    totalSacola.textContent = fmt(totais().valor);
+    totalSacola.textContent = totalTexto(totais());
   }
 
   function atualizar() {
@@ -199,7 +214,7 @@ window.iconeDoProduto = function (p) {
     if (qtdTopo) { qtdTopo.textContent = t.itens; qtdTopo.hidden = !t.itens; }
     if (t.itens > 0) {
       barra.hidden = false;
-      barraTxt.textContent = 'Ver pedido · ' + t.itens + (t.itens === 1 ? ' item' : ' itens') + ' · ' + fmt(t.valor);
+      barraTxt.textContent = 'Ver pedido · ' + t.itens + (t.itens === 1 ? ' item' : ' itens') + (t.semPreco ? '' : ' · ' + fmt(t.valor));
       document.body.classList.add('com-barra');
     } else {
       barra.hidden = true;
@@ -215,10 +230,14 @@ window.iconeDoProduto = function (p) {
       var p = porId(id);
       linhas.push(sacola[id] + 'x ' + p.nome + ' — ' + precoItem(p, sacola[id]));
     });
-    linhas.push('', 'Total dos itens: ' + fmt(totais().valor) + ' (sem entrega)', '');
+    var t = totais(), entrega = dados.tipo === 'Entrega';
+    linhas.push('', 'Total dos itens: ' + (t.semPreco ? 'a confirmar' : fmt(t.valor) + (entrega ? ' (sem a taxa de entrega)' : '')), '');
+    linhas.push('Como receber: ' + dados.tipo);
     linhas.push('Nome: ' + dados.nome);
-    linhas.push('Endereço: ' + dados.endereco);
-    if (dados.ref) linhas.push('Ponto de referência: ' + dados.ref);
+    if (entrega) {
+      linhas.push('Endereço: ' + dados.endereco);
+      if (dados.ref) linhas.push('Ponto de referência: ' + dados.ref);
+    }
     if (dados.obs) linhas.push('Observações: ' + dados.obs);
     return linhas.join('\n');
   }
@@ -229,6 +248,17 @@ window.iconeDoProduto = function (p) {
       dialogo.showModal();
     });
     dialogo.querySelector('[data-fechar]').addEventListener('click', function () { dialogo.close(); });
+    var camposEntrega = document.getElementById('campos-entrega');
+    var avisoRetirada = document.getElementById('aviso-retirada');
+    var campoEnd = document.getElementById('f-end');
+    form.querySelectorAll('input[name="tipo"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var entrega = form.querySelector('input[name="tipo"]:checked').value === 'Entrega';
+        camposEntrega.hidden = !entrega;
+        avisoRetirada.hidden = entrega;
+        campoEnd.required = entrega;
+      });
+    });
     dialogo.addEventListener('click', function (e) { if (e.target === dialogo) dialogo.close(); });
 
     form.addEventListener('submit', function (e) {
@@ -236,6 +266,7 @@ window.iconeDoProduto = function (p) {
       if (!totais().itens) return;
       var f = new FormData(form);
       var texto = mensagem({
+        tipo: String(f.get('tipo') || 'Entrega'),
         nome: String(f.get('nome') || '').trim(),
         endereco: String(f.get('endereco') || '').trim(),
         ref: String(f.get('ref') || '').trim(),

@@ -12,7 +12,7 @@
   <link rel="preload" as="image" href="assets/hero/hamburguer-provisorio.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205d">
+  <link rel="stylesheet" href="css/style.css?v=20261205g">
   <script>document.documentElement.classList.add('js')</script>
 
   <meta property="og:type" content="website">
@@ -42,8 +42,7 @@
       </div>
       <ul class="topo__links" id="menu-links">
         <li><a href="#inicio">Início</a></li>
-        <li><a href="#combos">Combos</a></li>
-        <li><a href="#burguers">Burguers</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
         <li><a href="#contato">Contato</a></li>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Floriano%20Peixoto%2C%20463%2C%20Portel%20-%20PA" target="_blank" rel="noopener">Endereço <span aria-hidden="true">↗</span></a></li>
       </ul>
@@ -69,7 +68,10 @@
         </h1>
 
         <img class="hero__burger" src="assets/hero/hamburguer-provisorio.webp" width="880" height="600" fetchpriority="high"
-             alt="Hambúrguer do Deck Burguer com bacon, cebola caramelizada e molho de queijo, servido no prato">
+             alt="Deck Black, hambúrguer do Deck Burguer com bacon, cebola caramelizada e molho de queijo, servido no prato">
+
+        <!-- nome do hambúrguer da hero -->
+        <p class="hero__nome"><span class="hero__nome-sub">Destaque da casa</span><strong>Deck Black</strong><svg class="hero__nome-seta" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 20C18 6 36 4 52 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M44 5l9 7-11 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
 
         <img class="hero__fig hero__fig--burger" src="assets/hero/figurinha-hamburguer.png" width="242" height="189" alt="" aria-hidden="true">
         <img class="hero__fig hero__fig--batata" src="assets/hero/figurinha-batata.png" width="225" height="189" alt="" aria-hidden="true">
@@ -94,10 +96,8 @@
           <li><b>2</b> Toque na cesta para adicionar</li>
           <li><b>3</b> Envie o pedido pelo WhatsApp</li>
         </ol>
-        <nav class="compra__abas" aria-label="Categorias do cardápio">
-          <a href="#combos">Combos</a>
-          <a href="#burguers">Burguers</a>
-        </nav>
+        <!-- abas montadas pelo JS a partir das categorias de produtos.js -->
+        <nav class="compra__abas" id="abas-cardapio" aria-label="Categorias do cardápio"></nav>
       </header>
       <div id="produtos"></div>
       <noscript><p class="compra__aviso">Ative o JavaScript para montar o pedido, ou chame direto no <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp (00) 00000-0000</a>.</p></noscript>
@@ -138,7 +138,8 @@
   </footer>
 
   <button type="button" class="barra-sacola" id="barra-sacola" hidden>
-    <span id="barra-sacola-texto"></span> <span aria-hidden="true">→</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h17l-1.6 8.6a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10z"/><path d="M8 10l3-6M16 10l-3-6"/></svg>
+    <span class="barra-sacola__txt" id="barra-sacola-texto"></span> <span class="barra-sacola__seta" aria-hidden="true">→</span>
   </button>
 
   <dialog class="foto-produto" id="foto-produto" aria-labelledby="fp-nome">
@@ -163,16 +164,25 @@
 
       <ul class="sacola__lista" id="sacola-lista"></ul>
       <p class="sacola__total"><span>Total dos itens</span> <strong class="preco" id="sacola-total">R$ 0,00</strong></p>
-      <p class="sacola__aviso">A entrega não está somada. O valor é confirmado com você no WhatsApp.</p>
+      <p class="sacola__aviso">A taxa de entrega não está somada. O valor final é confirmado com você no WhatsApp.</p>
+
+      <fieldset class="sacola__tipo">
+        <legend>Como você quer receber?</legend>
+        <label class="opcao"><input type="radio" name="tipo" value="Entrega" checked> <span>Entrega</span></label>
+        <label class="opcao"><input type="radio" name="tipo" value="Retirada no balcão"> <span>Retirar no balcão</span></label>
+      </fieldset>
 
       <label for="f-nome">Seu nome</label>
       <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="60">
 
-      <label for="f-end">Endereço de entrega (rua, número e bairro)</label>
-      <input id="f-end" name="endereco" type="text" autocomplete="street-address" required maxlength="140">
+      <div class="sacola__entrega" id="campos-entrega">
+        <label for="f-end">Endereço de entrega (rua, número e bairro)</label>
+        <input id="f-end" name="endereco" type="text" autocomplete="street-address" required maxlength="140">
 
-      <label for="f-ref">Ponto de referência <span>(opcional)</span></label>
-      <input id="f-ref" name="ref" type="text" maxlength="100">
+        <label for="f-ref">Ponto de referência <span>(opcional)</span></label>
+        <input id="f-ref" name="ref" type="text" maxlength="100">
+      </div>
+      <p class="sacola__retirada" id="aviso-retirada" hidden>Retirada na Av. Floriano Peixoto, 463. O Deck avisa no WhatsApp quando estiver pronto.</p>
 
       <label for="f-obs">Observações <span>(opcional)</span></label>
       <textarea id="f-obs" name="obs" rows="2" maxlength="200"></textarea>
@@ -182,7 +192,7 @@
     </form>
   </dialog>
 
-  <script src="js/produtos.js?v=20261205d"></script>
-  <script src="js/main.js?v=20261205d"></script>
+  <script src="js/produtos.js?v=20261205g"></script>
+  <script src="js/main.js?v=20261205g"></script>
 </body>
 </html>

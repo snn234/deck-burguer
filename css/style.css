@@ -75,7 +75,9 @@ a{color:inherit}
 /* ---------- hero: arte em camadas (letreiro, hambúrguer, figurinhas, batatas) ----------
    Tudo dentro de .hero__arte é medido em cqw (largura da arte): a composição escala inteira.
    Celular: arte em pé. A partir de 760px: mesma composição da arte original (1672x941). */
-.hero-fundo{position:relative;background:#070707;color:var(--branco);padding-top:4.4rem;overflow:clip}
+.hero-fundo{position:relative;background:#070707;color:var(--branco);padding-top:0;overflow:clip}
+/* a arte começa no topo da tela, por trás do menu; sombra suave em cima pro logo e o menu ficarem legíveis */
+.hero-fundo::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,7,.78),rgba(7,7,7,.35) 55%,transparent)}
 /* transição hero -> cardápio: degradê do preto para um âmbar quente, com 3 ondas claras sobrepostas */
 .transicao{position:relative;height:clamp(120px,13vw,210px);margin-top:-1px;overflow:hidden;
   background:linear-gradient(180deg,#070707 0%,#120c04 30%,#3a2709 58%,#8a6327 80%,#d8c39a 100%)}
@@ -87,6 +89,8 @@ a{color:inherit}
 .hero{--deck-amarelo:#EFA20D;--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .22 0 0 0 0 0 0 0 0 1.7 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position:relative;padding:0 0 1.4rem;text-align:center}
 .hero__arte{container-type:inline-size;position:relative;width:100%;aspect-ratio:100/125}
+/* celular: a arte desce o tamanho do menu, pro logo e o botão não ficarem em cima do DECK (o fundo preto continua cobrindo o topo) */
+@media (max-width:759px){.hero{padding-top:3.6rem}}
 .hero__arte img{position:absolute;max-width:none;height:auto}
 
 /* letreiro: texto de verdade (bom pro Google e leitores de tela), com textura granulada como na arte */
@@ -280,7 +284,6 @@ body.com-barra{padding-bottom:5.5rem}
   .topo__links{gap:2.2rem}
   .topo__links a{font-size:.9rem;letter-spacing:.1em}
   .compra__abas{top:6.2rem}
-  .hero-fundo{padding-top:5rem}
 }
 @media (min-width:1000px){
   .grade{grid-template-columns:repeat(6,1fr)}

@@ -1,16 +1,17 @@
 /* Ícones dos produtos sem foto (provisório, até chegarem as fotos do cliente). SVG fixo, sem dados de fora. */
 window.ICONES_PRODUTO = (function () {
-  var a = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var burger = '<path d="M10 29c0-10 9.8-17 22-17s22 7 22 17z"/><path d="M25 19.5h.01M32 17.5h.01M39 19.5h.01"/><path d="M8 35.5c3.2 0 3.2 3 6.4 3s3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3 3.2 3 6.4 3 3.2-3 6.4-3"/><rect x="9" y="42" width="46" height="6.5" rx="3.25"/><path d="M11 53h42c0 3.3-2.7 5-6 5H17c-3.3 0-6-1.7-6-5z"/>';
-  var batata = '<path d="M18 28l3.6 28h20.8L46 28"/><path d="M18 28c4.6 3.6 9.3 5.4 14 5.4s9.4-1.8 14-5.4"/><path d="M23 27.5L21 11M28.5 30V7M34.5 30V9M40.5 27.5L43 12"/>';
-  var bebida = '<path d="M18 20h28l-3.4 36.2a3 3 0 0 1-3 2.8H24.4a3 3 0 0 1-3-2.8z"/><path d="M16 20h32"/><path d="M35 20l4-14h7"/><path d="M20 32h24"/>';
-  var aneis = '<ellipse cx="22" cy="36" rx="14" ry="9"/><ellipse cx="22" cy="36" rx="6" ry="3.5"/><ellipse cx="42" cy="26" rx="14" ry="9"/><ellipse cx="42" cy="26" rx="6" ry="3.5"/><path d="M10 50c8 4 36 4 44 0"/>';
-  var petisco = '<rect x="10" y="30" width="14" height="14" rx="3"/><rect x="28" y="24" width="14" height="14" rx="3"/><rect x="40" y="38" width="14" height="14" rx="3"/><path d="M8 56h48"/><path d="M47 12c4 2 5 6 3 9"/>';
-  var lata = '<path d="M21 12h22l2 6v34l-2 6H21l-2-6V18z"/><path d="M19 18h26M19 52h26"/><path d="M28 9h8"/><path d="M26 30h12M26 38h12"/>';
-  var agua = '<path d="M27 6h10v6l4 6v38a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3V18l4-6z"/><path d="M23 28h18M23 46h18"/>';
-  var cerveja = '<path d="M14 18h28v38a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/><path d="M42 26h5a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-5"/><path d="M14 18c0-5 4-8 8-8 2-3 9-3 11 0 4 0 9 3 9 8"/><path d="M22 28v22M30 28v22"/>';
-  var drink = '<path d="M12 12h40L32 36z"/><path d="M32 36v18M22 56h20"/><path d="M38 12l8-8"/><circle cx="44" cy="18" r="4"/>';
-  var shake = '<path d="M19 24h26l-3.5 32a3 3 0 0 1-3 2.6h-13a3 3 0 0 1-3-2.6z"/><path d="M17 24h30"/><path d="M20 24c0-6 5-10 12-10s12 4 12 10"/><path d="M30 14c0-3 2-5 5-5"/><path d="M36 14l5-10"/><path d="M22 36h20"/>';
+  // Traço simples e uniforme (grade 24x24), sem sombra nem brilho.
+  var a = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var burger = '<path d="M4 11c0-3.6 3.6-6 8-6s8 2.4 8 6z"/><path d="M3 14.5h18"/><path d="M5 18h14v.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5z"/>';
+  var batata = '<path d="M6 10h12l-1.5 10h-9z"/><path d="M8.5 10V5M11 10V3.5M13.5 10V4.5M16 10V6"/>';
+  var bebida = '<path d="M7 8h10l-1 12H8z"/><path d="M12 8l1.5-5H16"/>';
+  var aneis = '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>';
+  var petisco = '<rect x="4" y="13" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13" width="6.5" height="6.5" rx="1.2"/><rect x="8.75" y="4.5" width="6.5" height="6.5" rx="1.2"/>';
+  var lata = '<rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M7 7h10M7 17h10"/>';
+  var agua = '<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/>';
+  var cerveja = '<path d="M5 7h10v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M15 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/>';
+  var drink = '<path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/>';
+  var shake = '<path d="M7 10h10l-1.2 10H8.2z"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M13 6l2-4"/>';
   var I = {};
   [['burger', burger], ['batata', batata], ['bebida', bebida], ['aneis', aneis], ['petisco', petisco], ['lata', lata], ['agua', agua], ['cerveja', cerveja], ['drink', drink], ['shake', shake]]
     .forEach(function (x) { I[x[0]] = a + x[1] + '</svg>'; });

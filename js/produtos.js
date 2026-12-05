@@ -1,16 +1,14 @@
 // Cardápio do Deck Burguer. Para mudar preço, texto ou foto, edite só este arquivo.
 // PROVISÓRIO: nomes e descrições criados pela agência (05/12/2026) para montar o site; trocar pelo cardápio oficial.
-//   Reais, vistos no Instagram do Deck: Deck Black (burger da hero), Deck Mali, cervejas artesanais, drinks e milk shakes.
+//   Reais, vistos no Instagram do Deck: Deck Black (burger da hero), Deck Mali e milk shakes.
 //   preco: 0 aparece como "A definir" (o total vira "a confirmar" no pedido).
 // FOTOS: enquanto um produto não tiver 'foto', o card mostra um ícone. Ao receber a foto, adicionar no item:
 //   foto: 'assets/produtos/nome.webp'   (e, se for recorte sem fundo, ajuste: 'recorte')
-// Ícones: burger, batata, aneis, petisco, bebida, lata, agua, cerveja, drink, shake (padrão vem da categoria).
+// Ícones: burger, batata, aneis, petisco, bebida, lata, agua, shake (padrão vem da categoria).
 window.CATEGORIAS = [
   { id: 'entradas', titulo: 'Entradas', sub: 'Pra abrir o apetite e dividir com a galera', icone: 'batata' },
   { id: 'burguers', titulo: 'Burguers', sub: 'Artesanais, no pão brioche', icone: 'burger' },
   { id: 'bebidas', titulo: 'Bebidas', sub: 'Tudo bem gelado', icone: 'bebida' },
-  { id: 'drinks', titulo: 'Drinks e cervejas', sub: 'Pra acompanhar o burger', icone: 'drink',
-    aviso: 'Venda proibida para menores de 18 anos. Se beber, não dirija.' },
   { id: 'shakes', titulo: 'Milk shakes', sub: 'Cremosos, pra fechar com chave de ouro', icone: 'shake' }
 ];
 
@@ -50,18 +48,6 @@ window.PRODUTOS = [
     descricao: 'Chá gelado com limão e bastante gelo.' },
   { id: 'agua', categoria: 'bebidas', nome: 'Água mineral', preco: 0, icone: 'agua',
     descricao: 'Com ou sem gás.' },
-
-  // Drinks e cervejas (venda só para maiores de 18)
-  { id: 'cerveja-long-neck', categoria: 'drinks', nome: 'Cerveja long neck', preco: 0, icone: 'cerveja',
-    descricao: 'Bem gelada. Pergunte as marcas disponíveis.' },
-  { id: 'cerveja-artesanal', categoria: 'drinks', nome: 'Cerveja artesanal', preco: 0, icone: 'cerveja',
-    descricao: 'Rótulos artesanais selecionados. Consulte a carta do dia.' },
-  { id: 'caipirinha', categoria: 'drinks', nome: 'Caipirinha', preco: 0,
-    descricao: 'Limão, açúcar e cachaça. Também com outras frutas.' },
-  { id: 'gin-tonica', categoria: 'drinks', nome: 'Gin tônica', preco: 0,
-    descricao: 'Gin, água tônica, gelo e especiarias.' },
-  { id: 'drink-tudo-passa', categoria: 'drinks', nome: 'Drink Tudo Passa', preco: 0,
-    descricao: 'O drink da casa, inspirado no nosso neon: tudo passa, menos a fome.' },
 
   // Milk shakes
   { id: 'shake-chocolate', categoria: 'shakes', nome: 'Shake de Chocolate', preco: 0,

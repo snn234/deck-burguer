@@ -1,0 +1,15 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Segredos e configuração local
+.env
+.env.*
+
+# Vercel (ligação local ao projeto)
+.vercel
+
+# Arquivos de teste
+_teste.html
+_converter.html

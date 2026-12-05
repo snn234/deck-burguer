@@ -185,7 +185,7 @@ a{color:inherit}
    Tudo em cqw: o card escala inteiro junto com a largura dele. */
 .produto{container-type:inline-size;--cartao-bg:#fff;--texto-card:var(--preto);--desc-card:#5e5e5e;--tile-bg:#f4f4f4;--cesta-bg:var(--amarelo);--cesta-cor:var(--preto);--cesta-sombra:rgba(239,162,13,.5);
   filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.07))}
-.produto--destaque,.produto--ativo{--cartao-bg:var(--amarelo);--desc-card:rgba(8,9,9,.82);--tile-bg:rgba(255,255,255,.45);--cesta-bg:var(--preto);--cesta-cor:var(--amarelo);--cesta-sombra:rgba(8,9,9,.3)}
+/* todos os cards brancos (pedido do Neto): destaque e item no pedido não mudam de cor */
 .cartao{position:relative;height:100%;min-height:68cqw;padding:38.5cqw 7.7cqw 6.5cqw;color:var(--texto-card)}
 /* parte de cima, com o canto inclinado */
 .cartao::before{content:"";position:absolute;top:0;left:0;right:0;height:36cqw;background:var(--cartao-bg);transition:background .2s;
@@ -203,9 +203,9 @@ a{color:inherit}
 .cartao__foto--moldura{left:50%;top:3cqw;width:56cqw;height:31cqw;transform:translateX(-50%)}
 .cartao__foto--moldura img{object-fit:cover;border-radius:3.5cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.25)}
 
-/* sem foto ainda: quadro claro com ícone de traço simples, sem brilho */
+/* sem foto ainda: quadro preto com ícone branco de traço simples, sem brilho */
 .cartao__foto--icone{left:50%;top:3cqw;width:56cqw;height:31cqw;transform:translateX(-50%);display:grid;place-items:center;border-radius:4cqw;
-  background:var(--tile-bg);color:#070707}
+  background:#070707;color:#fff}
 .cartao__foto--icone svg{width:auto;height:52%}
 .cartao__preco{position:absolute!important;right:5cqw;top:38cqw;min-width:0;height:auto;padding:2.2cqw 3cqw 1.8cqw;display:grid;place-items:center;
   background:var(--tile-bg);border-radius:2.6cqw;font:400 7.4cqw/1 var(--titulo);letter-spacing:.02em;white-space:nowrap}
@@ -400,7 +400,7 @@ body.com-barra{padding-bottom:5.5rem}
 .produto__acao{cursor:default}
 .foto-produto{margin:auto;width:min(94vw,560px);max-height:92vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--preto);overflow:auto}
 .foto-produto::backdrop{background:rgba(0,0,0,.6)}
-.foto-produto__icone{display:grid;place-items:center;height:min(40vh,300px);background:#f4f4f4;color:#070707}
+.foto-produto__icone{display:grid;place-items:center;height:min(40vh,300px);background:#070707;color:#fff}
 .foto-produto__icone[hidden],.foto-produto img[hidden]{display:none}
 .foto-produto__icone svg{height:40%;width:auto}
 .foto-produto img{display:block;width:100%;height:min(52vh,380px);object-fit:contain;padding:1.2rem;background:#f3f3f3}

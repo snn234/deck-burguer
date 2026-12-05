@@ -12,7 +12,7 @@
   <link rel="preload" as="image" href="assets/hero/hamburguer-provisorio.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205b">
+  <link rel="stylesheet" href="css/style.css?v=20261205d">
   <script>document.documentElement.classList.add('js')</script>
 
   <meta property="og:type" content="website">
@@ -34,12 +34,18 @@
         <!-- Logo do cliente (arquivo de 150px recortado, baixa resolução): pedir versão em alta (PNG transparente ou SVG) -->
         <img class="logo" src="assets/logo.png" width="134" height="134" alt="">
       </a>
-      <button type="button" class="topo__menu" id="botao-menu" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <div class="topo__acoes">
+        <button type="button" class="topo__btn topo__btn--carrinho" id="botao-carrinho" aria-label="Carrinho"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h17l-1.6 8.6a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10z"/><path d="M8 10l3-6M16 10l-3-6"/></svg><span class="topo__txt">Carrinho</span><span class="topo__qtd" id="carrinho-qtd" hidden></span></button>
+        <a class="topo__btn topo__btn--texto" href="#contato">Contato</a>
+        <a class="topo__btn topo__btn--texto" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Floriano%20Peixoto%2C%20463%2C%20Portel%20-%20PA" target="_blank" rel="noopener">Endereço</a>
+        <button type="button" class="topo__menu" id="botao-menu" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      </div>
       <ul class="topo__links" id="menu-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#combos">Combos</a></li>
         <li><a href="#burguers">Burguers</a></li>
         <li><a href="#contato">Contato</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Floriano%20Peixoto%2C%20463%2C%20Portel%20-%20PA" target="_blank" rel="noopener">Endereço <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </header>
@@ -49,6 +55,7 @@
     <section class="hero" id="inicio">
       <!-- Arte da hero montada em camadas: letreiro em texto (Anton), hambúrguer, figurinhas e batatas em PNG transparente.
            O hambúrguer é um recorte PROVISÓRIO tirado da arte completa; trocar pelo recorte original sem fundo. -->
+      <div class="hero__palco">
       <div class="hero__arte">
         <img class="hero__batata hero__batata--1" src="assets/hero/batata-1.png" width="243" height="92" alt="" aria-hidden="true">
         <img class="hero__batata hero__batata--2" src="assets/hero/batata-4.png" width="268" height="156" alt="" aria-hidden="true">
@@ -66,6 +73,7 @@
 
         <img class="hero__fig hero__fig--burger" src="assets/hero/figurinha-hamburguer.png" width="242" height="189" alt="" aria-hidden="true">
         <img class="hero__fig hero__fig--batata" src="assets/hero/figurinha-batata.png" width="225" height="189" alt="" aria-hidden="true">
+      </div>
       </div>
 
       <div class="hero__acoes">
@@ -174,7 +182,7 @@
     </form>
   </dialog>
 
-  <script src="js/produtos.js?v=20261205b"></script>
-  <script src="js/main.js?v=20261205b"></script>
+  <script src="js/produtos.js?v=20261205d"></script>
+  <script src="js/main.js?v=20261205d"></script>
 </body>
 </html>

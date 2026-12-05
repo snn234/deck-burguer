@@ -195,6 +195,8 @@ window.iconeDoProduto = function (p) {
       b.querySelector('.btn__txt').textContent = q ? 'No pedido (' + q + ')' : 'Adicionar';
     });
     var t = totais();
+    var qtdTopo = document.getElementById('carrinho-qtd');
+    if (qtdTopo) { qtdTopo.textContent = t.itens; qtdTopo.hidden = !t.itens; }
     if (t.itens > 0) {
       barra.hidden = false;
       barraTxt.textContent = 'Ver pedido · ' + t.itens + (t.itens === 1 ? ' item' : ' itens') + ' · ' + fmt(t.valor);
@@ -256,7 +258,9 @@ window.iconeDoProduto = function (p) {
   if (links.length && 'IntersectionObserver' in window) {
     var alvos = [];
     links.forEach(function (a) {
-      var s = document.querySelector(a.getAttribute('href'));
+      var href = a.getAttribute('href');
+      if (href.charAt(0) !== '#') return;
+      var s = document.querySelector(href);
       if (s) alvos.push({ a: a, s: s });
     });
     var marcar = function (a) {
@@ -314,27 +318,61 @@ window.iconeDoProduto = function (p) {
   }
 })();
 
-/* ---------- Menu do topo no celular: abre para o lado ao descer a página; o botão abre e fecha à mão ---------- */
+/* ---------- Topo: menu de três linhas e botão do carrinho ---------- */
 (function () {
   'use strict';
   var topo = document.querySelector('.topo');
   var botao = document.getElementById('botao-menu');
-  if (!topo || !botao) return;
+  var painel = document.getElementById('menu-links');
+  if (!topo || !botao || !painel) return;
   function definir(aberto) {
     topo.classList.toggle('topo--menu', aberto);
     botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
     botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
   }
-  botao.addEventListener('click', function () { definir(!topo.classList.contains('topo--menu')); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') definir(false); });
-  var jaAbriu = false;
+  botao.addEventListener('click', function (e) { e.stopPropagation(); definir(!topo.classList.contains('topo--menu')); });
+  painel.addEventListener('click', function (e) { if (e.target.closest('a')) definir(false); });
+  document.addEventListener('click', function (e) { if (!topo.contains(e.target)) definir(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { definir(false); } });
+
+  // carrinho: com itens abre o pedido; vazio leva ao cardápio
+  var carrinho = document.getElementById('botao-carrinho');
+  if (carrinho) carrinho.addEventListener('click', function () {
+    var barra = document.getElementById('barra-sacola');
+    if (barra && !barra.hidden) barra.click();
+    else document.getElementById('cardapio').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
+
+/* ---------- Hero: profundidade com o mouse (computador) e com a rolagem ----------
+   Grava --mx/--my (-1 a 1, suavizados) e --sy (rolagem) no palco; o CSS move cada camada na proporção dela. */
+(function () {
+  'use strict';
+  var palco = document.querySelector('.hero__palco');
+  if (!palco || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  function passo() {
+    tx += (mx - tx) * 0.07; ty += (my - ty) * 0.07;
+    palco.style.setProperty('--mx', tx.toFixed(4));
+    palco.style.setProperty('--my', ty.toFixed(4));
+    raf = (Math.abs(mx - tx) > 0.001 || Math.abs(my - ty) > 0.001) ? requestAnimationFrame(passo) : 0;
+  }
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('pointermove', function (e) {
+      if (window.scrollY > window.innerHeight) return; // hero fora da tela: não gasta processamento
+      mx = e.clientX / window.innerWidth * 2 - 1;
+      my = e.clientY / window.innerHeight * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(passo);
+    }, { passive: true });
+  }
+  var rolando = 0;
   window.addEventListener('scroll', function () {
-    if (window.innerWidth >= 900) return;
-    var y = window.scrollY;
-    if (y > 120 && !jaAbriu) { jaAbriu = true; definir(true); }      // desceu: abre sozinho, uma vez
-    if (y < 40 && jaAbriu) { jaAbriu = false; definir(false); }       // voltou ao topo: fecha
+    if (rolando) return;
+    rolando = requestAnimationFrame(function () {
+      rolando = 0;
+      palco.style.setProperty('--sy', Math.min(window.scrollY / window.innerHeight, 1.2).toFixed(3));
+    });
   }, { passive: true });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 900) definir(false); });
 })();
 
 /* ---------- Foto do produto: abre ao clicar no card (nome, preço, descrição e botão de adicionar) ---------- */

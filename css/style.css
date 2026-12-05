@@ -134,8 +134,9 @@ a{color:inherit}
 .hero__fig{--p:.55}
 .hero__burger{--p:.3}
 .hero__linha{--p:.12}
-.hero__batata--1{left:-6cqw;top:-2cqw;width:34cqw}
-.hero__batata--2{right:-7cqw;top:-3cqw;width:30cqw}
+/* celular: as duas batatas de cima ficam logo abaixo do topo (73px), para a barra escura não cortá-las ao rolar */
+.hero__batata--1{left:-6cqw;top:6.5cqw;width:34cqw}
+.hero__batata--2{right:-7cqw;top:5.5cqw;width:30cqw}
 .hero__batata--3{display:none}
 .hero__batata--4{left:-7cqw;bottom:3cqw;width:24cqw}
 .hero__batata--5{right:-4cqw;bottom:6cqw;width:20cqw}

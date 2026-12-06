@@ -566,3 +566,12 @@ body.com-barra{padding-bottom:5.5rem}
   @keyframes sac-fundo{from{opacity:0}to{opacity:1}}
   @keyframes sac-pulo{0%{scale:1}40%{scale:1.18}100%{scale:1}}
 }
+
+/* ---------- hero em tela larga (computador): a arte cabe INTEIRA na altura da tela ----------
+   antes ela cobria a largura toda e cortava o DECK (atrás do menu) e o BURGUER (embaixo).
+   Agora fica abaixo do menu, centralizada, e as laterais mostram a textura do fundo. */
+@media (min-width:760px) and (min-aspect-ratio:3/2){
+  .hero__palco{height:auto;overflow:visible;padding-top:5.6rem}
+  .hero__arte{position:relative;left:auto;top:auto;translate:none;margin:0 auto;width:min(100%,calc((100svh - 10.5rem) * 1672 / 941))}
+  .hero-fundo{overflow:clip}
+}

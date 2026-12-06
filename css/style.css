@@ -95,10 +95,9 @@ a{color:inherit}
 /* a arte começa no topo da tela, por trás do menu; sombra suave em cima pro logo e o menu ficarem legíveis */
 .hero-fundo::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,7,.78),rgba(7,7,7,.35) 55%,transparent)}
 /* fundo único (pedido do Neto: hero imersiva com o cardápio): a mesma textura preta corre da hero até o fim do cardápio,
-   sem faixa nem emenda; só um brilho âmbar suave na passagem. Sombra nas laterais por cima da textura. */
+   sem faixa nem emenda. Sombra nas laterais por cima da textura. */
 main{background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 16%,transparent 84%,rgba(0,0,0,.5)),url(../assets/fundo-textura.jpg) 0 0/720px auto repeat,#0a0a0a}
 .transicao{position:relative;height:clamp(40px,6vw,90px);pointer-events:none}
-.transicao::before{content:"";position:absolute;left:0;right:0;top:-120%;bottom:-120%;background:radial-gradient(50% 50% at 50% 50%,rgba(239,162,13,.12),transparent 72%)}
 .hero{--deck-amarelo:#EFA20D;--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .22 0 0 0 0 0 0 0 0 1.7 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position:relative;padding:0 0 1.4rem;text-align:center}
 .hero__arte{container-type:inline-size;position:relative;width:100%;aspect-ratio:100/125}
@@ -331,8 +330,6 @@ body.com-barra{padding-bottom:5.5rem}
   @keyframes boiar{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-.9cqw) rotate(-.6deg)}}
   /* seta do botão dá um toque pro lado de tempos em tempos */
 
-  @keyframes brilho{from{opacity:.55}to{opacity:1}}
-  .transicao::before{animation:brilho 4s ease-in-out infinite alternate}
 
   /* cabeçalho do cardápio entra em sequência quando aparece na tela */
   .js .compra__cab h2,.js .compra__cab .traco,.js .passos li,.js .compra__abas a{opacity:0;translate:0 22px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
@@ -451,11 +448,17 @@ body.com-barra{padding-bottom:5.5rem}
 /* ---------- cardápio: fundo preto texturizado (05/12/2026) ----------
    textura em assets/fundo-textura.jpg (espelhada para repetir sem emenda), aplicada no <main> junto com a hero;
    aqui só o brilho âmbar atrás do título */
-.compra{color:var(--branco);background:radial-gradient(60% 380px at 50% 40px,rgba(239,162,13,.1),transparent 72%)}
+/* brilho âmbar atrás do título: começa transparente na borda de cima, sem formar linha na passagem da hero */
+.compra{color:var(--branco);background:radial-gradient(ellipse 60% 260px at 50% 270px,rgba(239,162,13,.1),transparent)}
 .compra :focus-visible{outline-color:var(--amarelo)}
+/* "Monte seu pedido" com a mesma textura granulada do letreiro da hero, em branco */
 .compra__cab h2{color:var(--branco)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .compra__cab h2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .1 0 0 0 1.7 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,linear-gradient(175deg,#fff,#e4e1dc);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+}
 .passos{color:rgba(245,245,245,.72)}
-.passos b{color:var(--amarelo)}
+.passos b{color:var(--branco)}
 .compra__abas{background:rgba(16,15,13,.85);border:1px solid rgba(245,245,245,.08)}
 .compra__abas a{background:transparent;color:var(--branco);border-color:rgba(245,245,245,.16)}
 .compra__abas a:hover{background:var(--amarelo);border-color:var(--amarelo);color:#070707}

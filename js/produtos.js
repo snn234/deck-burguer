@@ -1,63 +1,49 @@
 // Cardápio do Deck Burguer. Para mudar preço, texto ou foto, edite só este arquivo.
 // PROVISÓRIO: nomes e descrições criados pela agência (05/12/2026) para montar o site; trocar pelo cardápio oficial.
 //   Reais, vistos no Instagram do Deck: Deck Black (burger da hero), Deck Mali e milk shakes.
-//   preco: 0 aparece como "A definir" (o total vira "a confirmar" no pedido).
+//   PREÇOS FICTÍCIOS (05/12/2026), só para a prévia: trocar pelos preços reais do Deck. preco: 0 aparece como "A definir".
+//   FOTOS DOS BURGERS PROVISÓRIAS (imagens da internet enviadas pelo Neto, sem licença): trocar pelas fotos do Deck antes da entrega.
 // FOTOS: enquanto um produto não tiver 'foto', o card mostra um ícone. Ao receber a foto, adicionar no item:
 //   foto: 'assets/produtos/nome.webp'   (e, se for recorte sem fundo, ajuste: 'recorte')
 // Ícones: burger, batata, aneis, petisco, bebida, lata, agua, shake (padrão vem da categoria).
+// Entradas e Milk shakes removidas do cardápio (05/12/2026, pedido do Neto); os ícones continuam prontos caso voltem.
 window.CATEGORIAS = [
-  { id: 'entradas', titulo: 'Entradas', icone: 'batata' },
   { id: 'burguers', titulo: 'Burguers', icone: 'burger' },
-  { id: 'bebidas', titulo: 'Bebidas', icone: 'bebida' },
-  { id: 'shakes', titulo: 'Milk shakes', icone: 'shake' }
+  { id: 'bebidas', titulo: 'Bebidas', icone: 'bebida' }
 ];
 
 window.PRODUTOS = [
-  // Entradas
-  { id: 'batata-da-casa', categoria: 'entradas', nome: 'Batata da Casa', preco: 0,
-    descricao: 'Batata frita crocante, temperada na hora.' },
-  { id: 'batata-cheddar-bacon', categoria: 'entradas', nome: 'Batata Cheddar e Bacon', preco: 0,
-    descricao: 'Batata frita coberta com cheddar cremoso e bacon crocante.' },
-  { id: 'onion-rings', categoria: 'entradas', nome: 'Onion Rings', preco: 0, icone: 'aneis',
-    descricao: 'Anéis de cebola empanados, sequinhos e crocantes.' },
-  { id: 'dadinho-tapioca', categoria: 'entradas', nome: 'Dadinho de Tapioca', preco: 0, icone: 'petisco',
-    descricao: 'Dadinhos de tapioca com queijo coalho e molho agridoce.' },
-
-  // Burguers
-  { id: 'deck-black', categoria: 'burguers', nome: 'Deck Black', preco: 0, destaque: true,
+  // Burguers (fotos recortadas, sem fundo, em assets/produtos/)
+  { id: 'deck-black', categoria: 'burguers', nome: 'Deck Black', preco: 34.90, destaque: true,
+    foto: 'assets/produtos/burger-2.webp', ajuste: 'recorte',
     descricao: 'O destaque da casa: blend no pão brioche, bacon, cebola caramelizada e molho cremoso de queijo.' },
-  { id: 'deck-mali', categoria: 'burguers', nome: 'Deck Mali', preco: 0,
-    descricao: 'Blend suculento no pão brioche com queijo derretido e molho especial da casa.' },
-  { id: 'deck-classico', categoria: 'burguers', nome: 'Deck Clássico', preco: 0,
-    descricao: 'Blend, queijo, alface, tomate e maionese da casa.' },
-  { id: 'deck-cheddar-bacon', categoria: 'burguers', nome: 'Deck Cheddar Bacon', preco: 0,
-    descricao: 'Blend, cheddar cremoso e bacon em fatias.' },
-  { id: 'deck-duplo', categoria: 'burguers', nome: 'Deck Duplo', preco: 0,
-    descricao: 'Dois blends, queijo em dobro e molho da casa.' },
-  { id: 'deck-chicken', categoria: 'burguers', nome: 'Deck Chicken', preco: 0,
-    descricao: 'Frango empanado crocante, queijo, alface e maionese temperada.' },
+  { id: 'deck-mali', categoria: 'burguers', nome: 'Deck Mali', preco: 29.90,
+    foto: 'assets/produtos/burger-1.webp', ajuste: 'recorte',
+    descricao: 'Blend suculento no pão brioche com cheddar, tomate, cebola roxa, picles e alface.' },
+  { id: 'deck-classico', categoria: 'burguers', nome: 'Deck Clássico', preco: 24.90,
+    foto: 'assets/produtos/burger-6.webp', ajuste: 'recorte',
+    descricao: 'Pão com gergelim, blend, queijo, cebola roxa, tomate, alface e ketchup da casa.' },
+  { id: 'deck-duplo', categoria: 'burguers', nome: 'Deck Duplo', preco: 36.90,
+    foto: 'assets/produtos/burger-4.webp', ajuste: 'recorte',
+    descricao: 'Dois blends, cheddar em dobro, tomate e alface no pão brioche.' },
+  { id: 'deck-costela', categoria: 'burguers', nome: 'Deck Costela', preco: 39.90,
+    foto: 'assets/produtos/burger-5.webp', ajuste: 'recorte',
+    descricao: 'Costela desfiada no pão brioche, picles, tomate e alface.' },
+  { id: 'deck-monstro', categoria: 'burguers', nome: 'Deck Monstro', preco: 44.90,
+    foto: 'assets/produtos/burger-3.webp', ajuste: 'recorte',
+    descricao: 'Frango grelhado, dois blends, bacon, cheddar, tomate, cebola e alface. Pra quem chega com fome de verdade.' },
 
-  // Bebidas
-  { id: 'refri-lata', categoria: 'bebidas', nome: 'Refrigerante lata', preco: 0, icone: 'lata',
-    descricao: '350 ml. Pergunte os sabores disponíveis.' },
-  { id: 'refri-1l', categoria: 'bebidas', nome: 'Refrigerante 1 litro', preco: 0,
-    descricao: 'Pra dividir na mesa. Pergunte os sabores disponíveis.' },
-  { id: 'suco-natural', categoria: 'bebidas', nome: 'Suco natural', preco: 0,
-    descricao: 'Feito na hora. Sabores do dia, incluindo frutas da região.' },
-  { id: 'cha-gelado', categoria: 'bebidas', nome: 'Chá gelado de limão', preco: 0,
-    descricao: 'Chá gelado com limão e bastante gelo.' },
-  { id: 'agua', categoria: 'bebidas', nome: 'Água mineral', preco: 0, icone: 'agua',
-    descricao: 'Com ou sem gás.' },
-
-  // Milk shakes
-  { id: 'shake-chocolate', categoria: 'shakes', nome: 'Shake de Chocolate', preco: 0,
-    descricao: 'Sorvete de chocolate batido, chantilly e calda.' },
-  { id: 'shake-morango', categoria: 'shakes', nome: 'Shake de Morango', preco: 0,
-    descricao: 'Sorvete de morango batido, chantilly e calda de frutas vermelhas.' },
-  { id: 'shake-ovomaltine', categoria: 'shakes', nome: 'Shake de Ovomaltine', preco: 0,
-    descricao: 'Sorvete de baunilha batido com Ovomaltine crocante.' },
-  { id: 'shake-doce-de-leite', categoria: 'shakes', nome: 'Shake de Doce de Leite', preco: 0,
-    descricao: 'Sorvete batido com doce de leite e chantilly.' }
+  // Bebidas (fotos das marcas, provisórias; Coca e Guaraná ainda com ícone até a foto chegar)
+  { id: 'coca-lata', categoria: 'bebidas', nome: 'Coca-Cola lata', preco: 6.00, icone: 'lata',
+    descricao: 'Coca-Cola Sabor Original, lata de 350 ml, bem gelada.' },
+  { id: 'guarana-lata', categoria: 'bebidas', nome: 'Guaraná Antarctica lata', preco: 5.50, icone: 'lata',
+    descricao: 'Guaraná Antarctica, lata de 350 ml, bem gelado.' },
+  { id: 'suco-laranja', categoria: 'bebidas', nome: 'Suco de laranja', preco: 9.00,
+    foto: 'assets/produtos/suco-laranja.webp',
+    descricao: 'Suco natural de laranja, feito na hora. 400 ml.' },
+  { id: 'agua', categoria: 'bebidas', nome: 'Água Crystal', preco: 4.00, icone: 'agua',
+    foto: 'assets/produtos/agua.webp', ajuste: 'recorte',
+    descricao: 'Água mineral sem gás, garrafa de 500 ml.' }
 ];
 
 // WhatsApp da hamburgueria: número ainda não recebido (o Instagram só mostra um link wa.me/message). Trocar quando chegar.

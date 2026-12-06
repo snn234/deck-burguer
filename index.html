@@ -12,7 +12,7 @@
   <link rel="preload" as="image" href="assets/hero/hamburguer-provisorio.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/karla.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205s">
+  <link rel="stylesheet" href="css/style.css?v=20261205t">
   <script>document.documentElement.classList.add('js')</script>
 
   <meta property="og:type" content="website">
@@ -136,8 +136,9 @@
   </footer>
 
   <button type="button" class="barra-sacola" id="barra-sacola" hidden>
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h17l-1.6 8.6a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10z"/><path d="M8 10l3-6M16 10l-3-6"/></svg>
-    <span class="barra-sacola__txt" id="barra-sacola-texto"></span> <span class="barra-sacola__seta" aria-hidden="true">→</span>
+    <span class="barra-sacola__qtd" id="barra-sacola-qtd">0</span>
+    <span class="barra-sacola__txt"><b>Ver pedido</b><span id="barra-sacola-texto"></span></span>
+    <span class="barra-sacola__seta" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </button>
 
   <dialog class="foto-produto" id="foto-produto" aria-labelledby="fp-nome">
@@ -159,41 +160,55 @@
   <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
     <form id="sacola-form" class="sacola__form">
       <header class="sacola__cab">
-        <h2 id="sacola-titulo">Seu pedido</h2>
-        <button type="button" class="sacola__fechar" data-fechar aria-label="Fechar pedido">×</button>
+        <div>
+          <p class="sacola__sobre">Deck Burger · Portel</p>
+          <h2 id="sacola-titulo">Seu pedido</h2>
+        </div>
+        <span class="sacola__qtd" id="sacola-qtd"></span>
+        <button type="button" class="sacola__fechar" data-fechar aria-label="Fechar pedido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
 
-      <ul class="sacola__lista" id="sacola-lista"></ul>
-      <p class="sacola__total"><span>Total dos itens</span> <strong class="preco" id="sacola-total">R$ 0,00</strong></p>
-      <p class="sacola__aviso">A taxa de entrega não está somada. O valor final é confirmado com você no WhatsApp.</p>
+      <div class="sacola__corpo">
+        <ul class="sacola__lista" id="sacola-lista"></ul>
 
-      <fieldset class="sacola__tipo">
-        <legend>Como você quer receber?</legend>
-        <label class="opcao"><input type="radio" name="tipo" value="Entrega" checked> <span>Entrega</span></label>
-        <label class="opcao"><input type="radio" name="tipo" value="Retirada no balcão"> <span>Retirar no balcão</span></label>
-      </fieldset>
+        <div class="sacola__resumo">
+          <p><span>Subtotal</span> <strong id="sacola-total">R$ 0,00</strong></p>
+          <p id="linha-entrega"><span>Taxa de entrega</span> <span>combinada no WhatsApp</span></p>
+        </div>
 
-      <label for="f-nome">Seu nome</label>
-      <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="60">
+        <fieldset class="sacola__tipo">
+          <legend>Como você quer receber?</legend>
+          <label class="opcao"><input type="radio" name="tipo" value="Entrega" checked> <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V9h8v8M11.5 11h4l3 3.5V17"/></svg>Entrega</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="Retirada no balcão"> <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5 9.5h-13zM8 10V8a4 4 0 0 1 8 0v2"/></svg>Retirar no balcão</span></label>
+        </fieldset>
 
-      <div class="sacola__entrega" id="campos-entrega">
-        <label for="f-end">Endereço de entrega (rua, número e bairro)</label>
-        <input id="f-end" name="endereco" type="text" autocomplete="street-address" required maxlength="140">
+        <div class="sacola__campos">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="60" placeholder="Como devemos te chamar">
 
-        <label for="f-ref">Ponto de referência <span>(opcional)</span></label>
-        <input id="f-ref" name="ref" type="text" maxlength="100">
+          <div class="sacola__entrega" id="campos-entrega">
+            <label for="f-end">Endereço de entrega</label>
+            <input id="f-end" name="endereco" type="text" autocomplete="street-address" required maxlength="140" placeholder="Rua, número e bairro">
+
+            <label for="f-ref">Ponto de referência <span>(opcional)</span></label>
+            <input id="f-ref" name="ref" type="text" maxlength="100">
+          </div>
+          <p class="sacola__retirada" id="aviso-retirada" hidden>Retirada na Av. Floriano Peixoto, 463. O Deck avisa no WhatsApp quando estiver pronto.</p>
+
+          <label for="f-obs">Observações <span>(opcional)</span></label>
+          <textarea id="f-obs" name="obs" rows="2" maxlength="200" placeholder="Ex.: sem cebola, ponto da carne"></textarea>
+        </div>
+        <p class="sacola__nota">Ao enviar, o WhatsApp abre com o pedido pronto. Seus dados vão só nessa mensagem; o site não guarda nada.</p>
       </div>
-      <p class="sacola__retirada" id="aviso-retirada" hidden>Retirada na Av. Floriano Peixoto, 463. O Deck avisa no WhatsApp quando estiver pronto.</p>
 
-      <label for="f-obs">Observações <span>(opcional)</span></label>
-      <textarea id="f-obs" name="obs" rows="2" maxlength="200"></textarea>
-
-      <button type="submit" class="btn btn--amarelo btn--cheio">Enviar pedido pelo WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="sacola__nota">Ao enviar, o WhatsApp abre com o pedido pronto. Seus dados vão só nessa mensagem; o site não guarda nada.</p>
+      <footer class="sacola__rodape">
+        <p class="sacola__total"><span>Total</span> <strong id="sacola-total-rodape">R$ 0,00</strong></p>
+        <button type="submit" class="sacola__enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.8L2.3 21.8l4.9-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.6-.3z"/></svg>Enviar pedido pelo WhatsApp</button>
+      </footer>
     </form>
   </dialog>
 
-  <script src="js/produtos.js?v=20261205s"></script>
-  <script src="js/main.js?v=20261205s"></script>
+  <script src="js/produtos.js?v=20261205t"></script>
+  <script src="js/main.js?v=20261205t"></script>
 </body>
 </html>

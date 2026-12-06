@@ -196,12 +196,23 @@ window.iconeDoProduto = function (p) {
     Object.keys(sacola).forEach(function (id) {
       var p = porId(id);
       var li = el('li', 'sacola__item');
+      // miniatura: foto do produto ou o ícone provisório
+      var mini = el('div', 'sacola__mini' + (p.foto ? '' : ' sacola__mini--icone'));
+      if (p.foto) { var im = el('img'); im.src = p.foto; im.alt = ''; im.width = 64; im.height = 64; mini.append(im); }
+      else mini.innerHTML = window.iconeDoProduto(p);
       var info = el('div', 'sacola__info');
-      info.append(el('strong', null, p.nome), el('span', null, precoItem(p, sacola[id])));
-      li.append(info, stepper(id, p.nome));
+      info.append(el('strong', null, p.nome), el('span', null, p.preco ? fmt(p.preco) + ' cada' : 'Preço a definir'));
+      var dir = el('div', 'sacola__dir');
+      dir.append(el('b', 'sacola__linha', precoItem(p, sacola[id])), stepper(id, p.nome));
+      li.append(mini, info, dir);
       listaSacola.append(li);
     });
-    totalSacola.textContent = totalTexto(totais());
+    var t = totais();
+    totalSacola.textContent = totalTexto(t);
+    var rodTotal = document.getElementById('sacola-total-rodape');
+    if (rodTotal) rodTotal.textContent = totalTexto(t);
+    var qtd = document.getElementById('sacola-qtd');
+    if (qtd) qtd.textContent = t.itens + (t.itens === 1 ? ' item' : ' itens');
   }
 
   function atualizar() {
@@ -215,7 +226,9 @@ window.iconeDoProduto = function (p) {
     if (qtdTopo) { qtdTopo.textContent = t.itens; qtdTopo.hidden = !t.itens; }
     if (t.itens > 0) {
       barra.hidden = false;
-      barraTxt.textContent = 'Ver pedido · ' + t.itens + (t.itens === 1 ? ' item' : ' itens') + (t.semPreco ? '' : ' · ' + fmt(t.valor));
+      barraTxt.textContent = t.semPreco ? 'total a confirmar' : fmt(t.valor);
+      var bq = document.getElementById('barra-sacola-qtd');
+      if (bq) { bq.textContent = t.itens; barra.setAttribute('aria-label', 'Ver pedido: ' + t.itens + (t.itens === 1 ? ' item' : ' itens') + ', ' + barraTxt.textContent); }
       document.body.classList.add('com-barra');
     } else {
       barra.hidden = true;
@@ -257,6 +270,8 @@ window.iconeDoProduto = function (p) {
         var entrega = form.querySelector('input[name="tipo"]:checked').value === 'Entrega';
         camposEntrega.hidden = !entrega;
         avisoRetirada.hidden = entrega;
+        var le = document.getElementById('linha-entrega');
+        if (le) le.hidden = !entrega;
         campoEnd.required = entrega;
       });
     });
@@ -429,6 +444,7 @@ window.iconeDoProduto = function (p) {
     var cat = (window.CATEGORIAS || []).filter(function (x) { return x.id === p.categoria; })[0];
     atual = card;
     var icone = document.getElementById('fp-icone');
+    dlg.classList.toggle('foto-produto--recorte', !!p.foto && p.ajuste === 'recorte');
     if (p.foto) {
       img.hidden = false; icone.hidden = true;
       img.src = p.fotoG || p.foto;

@@ -12,7 +12,7 @@
   <link rel="preload" as="image" href="assets/hero/hamburguer-provisorio.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/karla.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261205y">
+  <link rel="stylesheet" href="css/style.css?v=20261206a">
   <script>document.documentElement.classList.add('js')</script>
 
   <meta property="og:type" content="website">
@@ -161,10 +161,9 @@
     <form id="sacola-form" class="sacola__form">
       <header class="sacola__cab">
         <div>
-          <p class="sacola__sobre">Deck Burger · Portel</p>
           <h2 id="sacola-titulo">Seu pedido</h2>
+          <p class="sacola__qtd" id="sacola-qtd"></p>
         </div>
-        <span class="sacola__qtd" id="sacola-qtd"></span>
         <button type="button" class="sacola__fechar" data-fechar aria-label="Fechar pedido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
 
@@ -173,13 +172,13 @@
 
         <div class="sacola__resumo">
           <p><span>Subtotal</span> <strong id="sacola-total">R$ 0,00</strong></p>
-          <p id="linha-entrega"><span>Taxa de entrega</span> <span>combinada no WhatsApp</span></p>
+          <p id="linha-entrega"><span>Entrega</span> <span>a combinar no WhatsApp</span></p>
         </div>
 
         <fieldset class="sacola__tipo">
           <legend>Como você quer receber?</legend>
-          <label class="opcao"><input type="radio" name="tipo" value="Entrega" checked> <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3.5 17V9h8v8M11.5 11h4l3 3.5V17"/></svg>Entrega</span></label>
-          <label class="opcao"><input type="radio" name="tipo" value="Retirada no balcão"> <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16l-1.5 9.5h-13zM8 10V8a4 4 0 0 1 8 0v2"/></svg>Retirar no balcão</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="Entrega" checked> <span>Entrega</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="Retirada no balcão"> <span>Retirar no balcão</span></label>
         </fieldset>
 
         <div class="sacola__campos">
@@ -208,7 +207,7 @@
     </form>
   </dialog>
 
-  <script src="js/produtos.js?v=20261205y"></script>
-  <script src="js/main.js?v=20261205y"></script>
+  <script src="js/produtos.js?v=20261206a"></script>
+  <script src="js/main.js?v=20261206a"></script>
 </body>
 </html>

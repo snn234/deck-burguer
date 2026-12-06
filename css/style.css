@@ -91,17 +91,14 @@ a{color:inherit}
 /* ---------- hero: arte em camadas (letreiro, hambúrguer, figurinhas, batatas) ----------
    Tudo dentro de .hero__arte é medido em cqw (largura da arte): a composição escala inteira.
    Celular: arte em pé. A partir de 760px: mesma composição da arte original (1672x941). */
-.hero-fundo{position:relative;background:#070707;color:var(--branco);padding-top:0;overflow:clip}
+.hero-fundo{position:relative;background:radial-gradient(70% 42% at 50% 58%,rgba(239,162,13,.14),transparent 70%);color:var(--branco);padding-top:0;overflow:clip}
 /* a arte começa no topo da tela, por trás do menu; sombra suave em cima pro logo e o menu ficarem legíveis */
 .hero-fundo::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,7,.78),rgba(7,7,7,.35) 55%,transparent)}
-/* transição hero -> cardápio: faixa âmbar com 3 ondas escuras que emendam no fundo preto texturizado */
-.transicao{position:relative;height:clamp(120px,13vw,210px);margin-top:-1px;overflow:hidden;
-  background:linear-gradient(180deg,#070707 0%,#140d04 35%,#3d2a0a 70%,#5c3f10 100%)}
-.transicao::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 100%,rgba(239,162,13,.35),transparent 70%)}
-.onda{position:absolute;left:0;bottom:-1px;width:calc(100% + 640px);background-repeat:repeat-x;background-size:640px 100%;will-change:transform}
-.onda--1{height:78%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 60' preserveAspectRatio='none'%3E%3Cpath fill='%230A0A0A' fill-opacity='.18' d='M0 30C107 8 213 8 320 30S533 52 640 30V60H0Z'/%3E%3C/svg%3E");background-position:-140px 0}
-.onda--2{height:58%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 60' preserveAspectRatio='none'%3E%3Cpath fill='%230A0A0A' fill-opacity='.4' d='M0 30C107 8 213 8 320 30S533 52 640 30V60H0Z'/%3E%3C/svg%3E");background-position:-420px 0}
-.onda--3{height:36%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 60' preserveAspectRatio='none'%3E%3Cpath fill='%230A0A0A' fill-opacity='1' d='M0 30C107 8 213 8 320 30S533 52 640 30V60H0Z'/%3E%3C/svg%3E")}
+/* fundo único (pedido do Neto: hero imersiva com o cardápio): a mesma textura preta corre da hero até o fim do cardápio,
+   sem faixa nem emenda; só um brilho âmbar suave na passagem. Sombra nas laterais por cima da textura. */
+main{background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 16%,transparent 84%,rgba(0,0,0,.5)),url(../assets/fundo-textura.jpg) 0 0/720px auto repeat,#0a0a0a}
+.transicao{position:relative;height:clamp(40px,6vw,90px);pointer-events:none}
+.transicao::before{content:"";position:absolute;left:0;right:0;top:-120%;bottom:-120%;background:radial-gradient(50% 50% at 50% 50%,rgba(239,162,13,.12),transparent 72%)}
 .hero{--deck-amarelo:#EFA20D;--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .22 0 0 0 0 0 0 0 0 1.7 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   position:relative;padding:0 0 1.4rem;text-align:center}
 .hero__arte{container-type:inline-size;position:relative;width:100%;aspect-ratio:100/125}
@@ -334,11 +331,6 @@ body.com-barra{padding-bottom:5.5rem}
   @keyframes boiar{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-.9cqw) rotate(-.6deg)}}
   /* seta do botão dá um toque pro lado de tempos em tempos */
 
-  /* ondas da transição: cada camada anda num ritmo, a do meio no sentido contrário */
-  @keyframes mar{from{transform:translateX(0)}to{transform:translateX(-640px)}}
-  .onda--1{animation:mar 26s linear infinite}
-  .onda--2{animation:mar 17s linear infinite reverse}
-  .onda--3{animation:mar 11s linear infinite}
   @keyframes brilho{from{opacity:.55}to{opacity:1}}
   .transicao::before{animation:brilho 4s ease-in-out infinite alternate}
 
@@ -457,14 +449,9 @@ body.com-barra{padding-bottom:5.5rem}
 }
 
 /* ---------- cardápio: fundo preto texturizado (05/12/2026) ----------
-   textura em assets/fundo-textura.jpg (espelhada para repetir sem emenda); por cima: emenda com as ondas,
-   brilho âmbar no título e sombra nas laterais */
-.compra{color:var(--branco);background-color:#0a0a0a;
-  background-image:linear-gradient(#0a0a0a,rgba(10,10,10,0) 120px),
-    radial-gradient(60% 380px at 50% 40px,rgba(239,162,13,.13),transparent 72%),
-    linear-gradient(90deg,rgba(0,0,0,.5),transparent 16%,transparent 84%,rgba(0,0,0,.5)),
-    url(../assets/fundo-textura.jpg);
-  background-size:auto,auto,auto,720px auto;background-repeat:no-repeat,no-repeat,no-repeat,repeat}
+   textura em assets/fundo-textura.jpg (espelhada para repetir sem emenda), aplicada no <main> junto com a hero;
+   aqui só o brilho âmbar atrás do título */
+.compra{color:var(--branco);background:radial-gradient(60% 380px at 50% 40px,rgba(239,162,13,.1),transparent 72%)}
 .compra :focus-visible{outline-color:var(--amarelo)}
 .compra__cab h2{color:var(--branco)}
 .passos{color:rgba(245,245,245,.72)}
@@ -515,7 +502,7 @@ body.com-barra{padding-bottom:5.5rem}
 .sacola__item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:.8rem;padding:.85rem 0;border-bottom:1px dashed rgba(245,245,245,.12)}
 .sacola__mini{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;overflow:hidden;border:1px solid rgba(245,245,245,.08);
   background:radial-gradient(circle at 50% 62%,rgba(239,162,13,.24),rgba(245,245,245,.04) 72%)}
-.sacola__mini img{width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.sacola__mini img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}
 .sacola__mini--icone{background:#1b1a17;color:var(--branco)}
 .sacola__mini svg{width:52%;height:52%}
 .sacola__info{display:flex;flex-direction:column;gap:.2rem;min-width:0}

@@ -33,14 +33,16 @@ window.PRODUTOS = [
     foto: 'assets/produtos/burger-3.webp', ajuste: 'recorte',
     descricao: 'Frango grelhado, dois blends, bacon, cheddar, tomate, cebola e alface. Pra quem chega com fome de verdade.' },
 
-  // Bebidas (fotos das marcas, provisórias; Coca e Guaraná ainda com ícone até a foto chegar)
+  // Bebidas (fotos das marcas recortadas, em assets/produtos/)
   { id: 'coca-lata', categoria: 'bebidas', nome: 'Coca-Cola lata', preco: 6.00, icone: 'lata',
+    foto: 'assets/produtos/coca.webp', ajuste: 'recorte',
     descricao: 'Coca-Cola Sabor Original, lata de 350 ml, bem gelada.' },
   { id: 'guarana-lata', categoria: 'bebidas', nome: 'Guaraná Antarctica lata', preco: 5.50, icone: 'lata',
+    foto: 'assets/produtos/guarana.webp', ajuste: 'recorte',
     descricao: 'Guaraná Antarctica, lata de 350 ml, bem gelado.' },
-  { id: 'suco-laranja', categoria: 'bebidas', nome: 'Suco de laranja', preco: 9.00,
-    foto: 'assets/produtos/suco-laranja.webp',
-    descricao: 'Suco natural de laranja, feito na hora. 400 ml.' },
+  { id: 'pepsi-lata', categoria: 'bebidas', nome: 'Pepsi lata', preco: 5.50, icone: 'lata',
+    foto: 'assets/produtos/pepsi.webp', ajuste: 'recorte',
+    descricao: 'Pepsi, lata de 350 ml, bem gelada.' },
   { id: 'agua', categoria: 'bebidas', nome: 'Água Crystal', preco: 4.00, icone: 'agua',
     foto: 'assets/produtos/agua.webp', ajuste: 'recorte',
     descricao: 'Água mineral sem gás, garrafa de 500 ml.' }

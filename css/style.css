@@ -131,8 +131,8 @@ main{background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 16%,transparent
 .hero__burger{--p:.3}
 .hero__linha{--p:.12}
 /* celular: as duas batatas de cima ficam logo abaixo do topo (73px), para a barra escura não cortá-las ao rolar */
-.hero__batata--1{left:-6cqw;top:6.5cqw;width:34cqw}
-.hero__batata--2{right:-7cqw;top:5.5cqw;width:30cqw}
+.hero__batata--1{left:-6cqw;top:5cqw;width:27cqw}
+.hero__batata--2{right:-7cqw;top:4.5cqw;width:24cqw}
 .hero__batata--3{display:none}
 .hero__batata--4{left:-7cqw;bottom:3cqw;width:24cqw}
 .hero__batata--5{right:-4cqw;bottom:6cqw;width:20cqw}
@@ -154,8 +154,8 @@ main{background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 16%,transparent
   .hero__fig--burger{left:77.2cqw;right:auto;top:6.6cqw;width:14.5cqw;rotate:4deg}
   .hero__fig--batata{left:17cqw;top:37.4cqw;width:13.5cqw;rotate:0deg}
   .hero__batata{filter:blur(.3cqw)}
-  .hero__batata--1{left:0;top:.5cqw;width:20cqw}
-  .hero__batata--2{left:75cqw;right:auto;top:-2.6cqw;width:18cqw}
+  .hero__batata--1{left:0;top:-1cqw;width:15cqw}
+  .hero__batata--2{left:75cqw;right:auto;top:-3cqw;width:13.5cqw}
   .hero__batata--3{display:block;right:-2.6cqw;top:16cqw;width:10cqw}
   .hero__batata--4{left:-4.5cqw;bottom:2cqw;width:14cqw}
   .hero__batata--5{right:-1.5cqw;bottom:3cqw;width:12cqw}
